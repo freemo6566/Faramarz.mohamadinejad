@@ -111,8 +111,7 @@ body.en .tl div::before{right:auto;left:-34px}
 .contact p{opacity:.8;max-width:480px;margin:0 auto 20px}
 .note{font-size:.82rem;color:var(--mute);text-align:center;padding:28px 20px 6px}
 footer{text-align:center;color:var(--mute);font-size:.84rem;padding:14px 0 30px}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
-.rv.in,.nojs .rv{opacity:1;transform:none}
+.rv{opacity:1;transform:none}
 @media(max-width:760px){.hero .wrap,.about,.two{grid-template-columns:1fr}.hero .wrap{padding-top:40px}.portrait{order:-1}.stats .wrap{grid-template-columns:repeat(3,1fr);gap:4px}.stats b{font-size:1.5rem}.stats span{font-size:.75rem}.stats-honor{font-size:.78rem}.pub{grid-template-columns:76px 1fr}}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .gitem{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
@@ -350,7 +349,7 @@ document.querySelectorAll('.pub').forEach(p=>p.classList.toggle('h',f!=='all'&&p
 
 /* ===== Language toggle (FA / EN) ===== */
 const langBtn=document.getElementById('lang');
-let lang=localStorage.getItem('site-lang')||'fa';
+let lang='fa';try{lang=localStorage.getItem('site-lang')||'fa'}catch(e){}
 function applyLang(l){
   const html=document.documentElement;
   html.lang=(l==='en')?'en':'fa';
@@ -361,7 +360,7 @@ function applyLang(l){
     el.innerHTML=(l==='en')?el.dataset.en:el.dataset.fa;
   });
   langBtn.textContent=(l==='en')?'فا':'EN';
-  localStorage.setItem('site-lang',l);
+  try{localStorage.setItem('site-lang',l)}catch(e){}
   lang=l;
 }
 langBtn.onclick=()=>applyLang(lang==='fa'?'en':'fa');
