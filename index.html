@@ -17,7 +17,9 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.95;font-weight:400;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.en{font-family:Vazirmatn,Tahoma,sans-serif}
 h1,h2,h3,.serif{font-family:"Noto Naskh Arabic",Vazirmatn,serif}
+body.en h1,body.en h2,body.en h3,body.en .serif{font-family:Vazirmatn,Tahoma,sans-serif}
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:6px;padding:8px 14px}
 .logo{font-family:"Noto Naskh Arabic",serif;font-weight:700;font-size:1.05rem;color:var(--acc);white-space:nowrap}
@@ -35,6 +37,8 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .links::-webkit-scrollbar{display:none}
 button{font-family:inherit;cursor:pointer}
 #th{background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:32px;height:32px;font-size:.95rem;flex-shrink:0}
+#lang{background:none;border:1px solid var(--line);color:var(--mute);border-radius:16px;height:32px;padding:0 10px;font-size:.78rem;font-weight:600;flex-shrink:0}
+#lang:hover{color:var(--acc);border-color:var(--acc)}
 .wrap{max-width:1080px;margin:auto;padding:0 20px}
 .hero{background:var(--hero);color:var(--heroink)}
 .hero .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
@@ -61,6 +65,7 @@ h2{font-size:1.9rem;margin:2px 0 24px;font-weight:700}
 .about{display:grid;grid-template-columns:1.6fr 1fr;gap:36px}
 .about p{margin:0 0 14px;color:var(--mute)}
 .quote{border-right:3px solid var(--acc);padding:6px 20px;font-family:"Noto Naskh Arabic",serif;font-size:1.25rem;line-height:2;align-self:start}
+body.en .quote{border-right:0;border-left:3px solid var(--acc)}
 .quote small{display:block;color:var(--mute);font-family:Vazirmatn;font-size:.8rem;margin-top:6px}
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;transition:.25s}
@@ -76,6 +81,7 @@ h2{font-size:1.9rem;margin:2px 0 24px;font-weight:700}
 .pub h3{margin:0;font-size:1.02rem}
 .pub p{margin:2px 0 0;color:var(--mute);font-size:.88rem}
 .pub i{font-style:normal;font-size:.75rem;background:var(--bg2);border:1px solid var(--line);padding:1px 10px;border-radius:12px;margin-right:6px;color:var(--acc);display:inline-block}
+body.en .pub i{margin-right:0;margin-left:6px}
 .pub.h{display:none}
 .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
 .book{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
@@ -89,10 +95,13 @@ h2{font-size:1.9rem;margin:2px 0 24px;font-weight:700}
 .review-btns a{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:18px;font-size:.78rem;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--mute);background:var(--bg2)}
 .review-btns a:hover{border-color:var(--acc);color:var(--acc)}
 .reviews{margin-top:6px;padding:8px 12px;border-right:2px solid var(--acc);background:var(--bg2);border-radius:8px;font-size:.84rem;color:var(--mute)}
+body.en .reviews{border-right:0;border-left:2px solid var(--acc)}
 .reviews b{color:var(--ink)}
 .tl{position:relative;padding-right:26px;border-right:2px solid var(--line)}
+body.en .tl{padding-right:0;padding-left:26px;border-right:0;border-left:2px solid var(--line)}
 .tl div{position:relative;margin-bottom:22px}
 .tl div::before{content:"";position:absolute;right:-34px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+body.en .tl div::before{right:auto;left:-34px}
 .tl b{color:var(--acc);font-size:.86rem}
 .tl h3{margin:0;font-size:1.05rem}
 .tl p{margin:0;color:var(--mute);font-size:.9rem}
@@ -118,202 +127,211 @@ footer{text-align:center;color:var(--mute);font-size:.84rem;padding:14px 0 30px}
 </head>
 <body class="nojs">
 <header>
-<div class="bar"><span class="logo">محمدی‌نژاد</span>
-<nav class="links" aria-label="منوی اصلی"><a class="l" href="#about">معرفی</a><a class="l" href="#research">تخصص‌ها</a><a class="l" href="#books">کتاب‌ها</a><a class="l" href="#pubs">افتخارات</a><a class="l" href="#articles">مقاله‌ها</a><a class="l" href="#cv">رزومه</a><a class="l" href="#plaques">لوح‌های تقدیر</a><a class="l" href="#contact">تماس</a></nav>
+<div class="bar"><span class="logo" data-en="Mohammadinejad">محمدی‌نژاد</span>
+<nav class="links" aria-label="منوی اصلی">
+<a class="l" href="#about" data-en="About">معرفی</a>
+<a class="l" href="#research" data-en="Expertise">تخصص‌ها</a>
+<a class="l" href="#books" data-en="Books">کتاب‌ها</a>
+<a class="l" href="#pubs" data-en="Achievements">افتخارات</a>
+<a class="l" href="#articles" data-en="Articles">مقاله‌ها</a>
+<a class="l" href="#cv" data-en="Resume">رزومه</a>
+<a class="l" href="#plaques" data-en="Honors">لوح‌های تقدیر</a>
+<a class="l" href="#contact" data-en="Contact">تماس</a>
+</nav>
+<button id="lang" aria-label="Change language">EN</button>
 <button id="th" aria-label="تغییر تم">◐</button></div>
 <nav class="top-plaques" id="topPlaques" aria-label="نوار لوح‌های تقدیر"></nav>
 </header>
 
 <div class="hero"><div class="wrap">
-<div><div class="eyebrow">پژوهشگر · نویسنده · مدیر · مشاور رسانه و سینما</div>
-<h1>فرامرز محمدی‌نژاد</h1>
-<div class="sub serif">کارشناس ارشد توسعه منابع انسانی</div>
-<p>با ۲۳ سال سابقه مدیریت، پژوهشگر و نویسنده در حوزه آموزش، سواد رسانه‌ای و سبک زندگی سالم؛ متخصص ساخت ویدیوهای تبلیغاتی و تیزر، و مشاور نظامی فیلم سینمایی «منصور» و مستندهای «شکارچی» و «خفاش».</p>
-<a class="btn p" href="#books">مشاهده کتاب‌ها</a><a class="btn s" href="#contact">همکاری و تماس</a></div>
-<div class="portrait"><span>ف.م</span><img src="profile.JPG" alt="فرامرز محمدی‌نژاد" onerror="this.style.display='none'"><small>فرامرز محمدی‌نژاد</small></div>
+<div><div class="eyebrow" data-en="Researcher · Author · Manager · Media & Cinema Consultant">پژوهشگر · نویسنده · مدیر · مشاور رسانه و سینما</div>
+<h1 data-en="Faramarz Mohammadinejad">فرامرز محمدی‌نژاد</h1>
+<div class="sub serif" data-en="M.Sc. in Human Resource Development">کارشناس ارشد توسعه منابع انسانی</div>
+<p data-en="With 23 years of management experience, researcher and author in education, media literacy and healthy lifestyle; specialist in producing promotional videos and teasers, and military consultant for films such as Manousour and documentaries Shikarchi and Khofash.">با ۲۳ سال سابقه مدیریت، پژوهشگر و نویسنده در حوزه آموزش، سواد رسانه‌ای و سبک زندگی سالم؛ متخصص ساخت ویدیوهای تبلیغاتی و تیزر، و مشاور نظامی فیلم سینمایی «منصور» و مستندهای «شکارچی» و «خفاش».</p>
+<a class="btn p" href="#books" data-en="View Books">مشاهده کتاب‌ها</a><a class="btn s" href="#contact" data-en="Contact & Collaboration">همکاری و تماس</a></div>
+<div class="portrait"><span>ف.م</span><img src="profile.JPG" alt="فرامرز محمدی‌نژاد" onerror="this.style.display='none'"><small data-en="Faramarz Mohammadinejad">فرامرز محمدی‌نژاد</small></div>
 </div></div>
 
 <div class="stats"><div class="wrap">
-<div><b>۲۳</b><span>سال سابقه مدیریت و تجربه اجرایی</span></div>
-<div><b>برگزاری ۱۵ دوره</b><span>نمایشگاه هوایی راهیان‌نور (۱۴ دوره دزفول + ۱ دوره مهرآباد)</span></div>
-<div><b>۳</b><span>جلد کتاب منتشرشده</span></div>
+<div><b data-en="23">۲۳</b><span data-en="Years of management and executive experience">سال سابقه مدیریت و تجربه اجرایی</span></div>
+<div><b data-en="15 Editions">برگزاری ۱۵ دوره</b><span data-en="Rahian-e Noor Air Show (14 in Dezful + 1 in Mehrabad)">نمایشگاه هوایی راهیان‌نور (۱۴ دوره دزفول + ۱ دوره مهرآباد)</span></div>
+<div><b data-en="3">۳</b><span data-en="Published books">جلد کتاب منتشرشده</span></div>
 <div class="stats-honor">
-پژوهشگر برتر هفتمین همایش نو اندیشی نیروی هوایی ارتش<br>
-پژوهشگر برتر اداره عقیدتی سیاسی نیروی هوایی ارتش در سال‌های ۱۴۰۴ و ۱۴۰۵
+<span data-en="Top Researcher, 7th Air Force Innovation Conference">پژوهشگر برتر هفتمین همایش نو اندیشی نیروی هوایی ارتش</span><br>
+<span data-en="Top Researcher, Ideological-Political Organization of the Air Force (2025 & 2026)">پژوهشگر برتر اداره عقیدتی سیاسی نیروی هوایی ارتش در سال‌های ۱۴۰۴ و ۱۴۰۵</span>
 </div>
 </div></div>
 
 <section id="about"><div class="wrap rv">
-<div class="kicker">درباره من</div>
-<h2>معرفی و مسیر حرفه‌ای</h2>
+<div class="kicker" data-en="About Me">درباره من</div>
+<h2 data-en="Profile & Career Path">معرفی و مسیر حرفه‌ای</h2>
 <div class="about">
 <div>
-<p>من فرامرز محمدی‌نژاد، دارای کارشناسی مدیریت دولتی و کارشناسی ارشد توسعه منابع انسانی هستم. ۲۳ سال خدمت صادقانه در ارتش جمهوری اسلامی ایران را با تعهد به حفظ تمامیت ارضی ایران عزیز و الگو قرار دادن شعار «ارتش فدای ملت» پشت سر گذاشته‌ام و به درجه سرهنگ دومی نائل شده‌ام. ۱۲ سال مدیریت فرهنگی و روابط عمومی پایگاه شکاری وحدتی، راهنمایی اردوهای راهیان نور و راهیان پیشرفت و روایت‌گری دفاع مقدس بخشی از این مسیر بوده است.</p>
-<p>در کنار مسئولیت‌های سازمانی، افتخار طراحی، برنامه‌ریزی و مدیریت ۱۵ دوره نمایشگاه (۱۴ دوره دزفول + ۱ دوره مهرآباد) در قالب نمایشگاه بزرگ هوایی راهیان‌نور را از سال ۱۳۹۱ تا ۱۴۰۵ در کارنامه دارم؛ رویدادی که فرصتی برای زنده نگه داشتن یاد و خاطره رشادت‌های هشت سال دفاع مقدس و عمل به جهاد تبیین برای نسل امروز است. همچنین مدیر اجرایی نمایشگاه دفاع مقدس مهرآباد در سال ۱۴۰۰ بوده‌ام.</p>
-<p>افتخار کسب عنوان <b>پژوهشگر برتر هفتمین همایش نو اندیشی نیروی هوایی ارتش</b> و <b>پژوهشگر برتر اداره عقیدتی سیاسی نیروی هوایی ارتش در سال‌های ۱۴۰۴ و ۱۴۰۵</b>، شرکت در جشنواره‌های فرهنگی و هنری ارتش و کسب عناوین برتر در جشنواره‌های سرود، تئاتر و فضای مجازی در سطح نیروی هوایی و کل ارتش نیز حاصل این مسیر خدمت و پژوهش بوده است.</p>
-<p>در حوزه رسانه و تصویر نیز به عنوان <b>متخصص ساخت ویدیوهای تبلیغاتی و تیزر</b> فعالیت کرده‌ام؛ طراح و کارگردان کلیپ‌های تبلیغاتی نیروی هوایی، طراح صحنه و دکور بوده‌ام و افتخار همکاری به عنوان <b>مشاور نظامی</b> در فیلم سینمایی «منصور» و مستندهای شاخص «شکارچی» و «خفاش» را داشته‌ام.</p>
-<p>دغدغه اصلی من در سال‌های اخیر، انتقال تجربه‌ها و یافته‌های علمی به زندگی روزمره مردم بوده است؛ از همین رو در کنار پژوهش در حوزه آموزش و بهسازی، مدیریت استعداد و یادگیری سازمانی، سه کتاب در حوزه‌های سواد رسانه‌ای، سبک زندگی سالم و تاریخ شفاهی شهدا تألیف و گردآوری کرده‌ام و چندین مقاله در حوزه رسانه در نشریات مختلف ارتش به چاپ رسانده‌ام.</p>
+<p data-en="I am Faramarz Mohammadinejad, holding a B.A. in Public Administration and an M.Sc. in Human Resource Development. I have served 23 years in the Islamic Republic of Iran Army with commitment to preserving Iran's territorial integrity, following the motto 'The Army is Sacrifice for the Nation', and reached the rank of Second Colonel. 12 years as Cultural and Public Relations Manager of Vahdati Air Base, guiding Rahian-e Noor and Rahian-e Pishraft tours, and narrating the Sacred Defense are part of this journey.">من فرامرز محمدی‌نژاد، دارای کارشناسی مدیریت دولتی و کارشناسی ارشد توسعه منابع انسانی هستم. ۲۳ سال خدمت صادقانه در ارتش جمهوری اسلامی ایران را با تعهد به حفظ تمامیت ارضی ایران عزیز و الگو قرار دادن شعار «ارتش فدای ملت» پشت سر گذاشته‌ام و به درجه سرهنگ دومی نائل شده‌ام. ۱۲ سال مدیریت فرهنگی و روابط عمومی پایگاه شکاری وحدتی، راهنمایی اردوهای راهیان نور و راهیان پیشرفت و روایت‌گری دفاع مقدس بخشی از این مسیر بوده است.</p>
+<p data-en="Alongside organizational responsibilities, I had the honor of designing, planning and managing 15 editions of the Rahian-e Noor Air Show (14 in Dezful + 1 in Mehrabad) from 2012 to 2026; an event to keep alive the memory of the Sacred Defense and fulfill the mission of Jihad-e Tabyin for today's generation. I was also executive manager of the Sacred Defense Exhibition in Mehrabad in 2021.">در کنار مسئولیت‌های سازمانی، افتخار طراحی، برنامه‌ریزی و مدیریت ۱۵ دوره نمایشگاه (۱۴ دوره دزفول + ۱ دوره مهرآباد) در قالب نمایشگاه بزرگ هوایی راهیان‌نور را از سال ۱۳۹۱ تا ۱۴۰۵ در کارنامه دارم؛ رویدادی که فرصتی برای زنده نگه داشتن یاد و خاطره رشادت‌های هشت سال دفاع مقدس و عمل به جهاد تبیین برای نسل امروز است. همچنین مدیر اجرایی نمایشگاه دفاع مقدس مهرآباد در سال ۱۴۰۰ بوده‌ام.</p>
+<p data-en="Being named Top Researcher at the 7th Air Force Innovation Conference and Top Researcher of the Ideological-Political Organization of the Air Force in 2025 and 2026, along with honors in Army cultural and artistic festivals (anthem, theater and cyberspace) at the Air Force and Army levels, are outcomes of this path of service and research.">افتخار کسب عنوان <b>پژوهشگر برتر هفتمین همایش نو اندیشی نیروی هوایی ارتش</b> و <b>پژوهشگر برتر اداره عقیدتی سیاسی نیروی هوایی ارتش در سال‌های ۱۴۰۴ و ۱۴۰۵</b>، شرکت در جشنواره‌های فرهنگی و هنری ارتش و کسب عناوین برتر در جشنواره‌های سرود، تئاتر و فضای مجازی در سطح نیروی هوایی و کل ارتش نیز حاصل این مسیر خدمت و پژوهش بوده است.</p>
+<p data-en="In media and visual arts, I work as a specialist in producing promotional videos and teasers; I have designed and directed promotional clips for the Air Force, worked as stage and set designer, and served as military consultant on the feature film 'Manousour' and acclaimed documentaries 'Shikarchi' and 'Khofash'.">در حوزه رسانه و تصویر نیز به عنوان <b>متخصص ساخت ویدیوهای تبلیغاتی و تیزر</b> فعالیت کرده‌ام؛ طراح و کارگردان کلیپ‌های تبلیغاتی نیروی هوایی، طراح صحنه و دکور بوده‌ام و افتخار همکاری به عنوان <b>مشاور نظامی</b> در فیلم سینمایی «منصور» و مستندهای شاخص «شکارچی» و «خفاش» را داشته‌ام.</p>
+<p data-en="My main concern in recent years has been transferring experience and scientific findings to people's daily lives; therefore, alongside research in education and development, talent management and organizational learning, I have authored and compiled three books on media literacy, healthy lifestyle and oral history of martyrs, and published several media articles in various Army journals.">دغدغه اصلی من در سال‌های اخیر، انتقال تجربه‌ها و یافته‌های علمی به زندگی روزمره مردم بوده است؛ از همین رو در کنار پژوهش در حوزه آموزش و بهسازی، مدیریت استعداد و یادگیری سازمانی، سه کتاب در حوزه‌های سواد رسانه‌ای، سبک زندگی سالم و تاریخ شفاهی شهدا تألیف و گردآوری کرده‌ام و چندین مقاله در حوزه رسانه در نشریات مختلف ارتش به چاپ رسانده‌ام.</p>
 </div>
-<blockquote class="quote">«رشد واقعی، حاصل تغییرات کوچک و پیوسته در انتخاب‌های روزانه است؛ چه در یک سازمان بزرگ، چه در فضای دیجیتال و چه در قاب تصویر.»<small>فرامرز محمدی‌نژاد</small></blockquote>
+<blockquote class="quote"><span data-en="Real growth comes from small, continuous changes in daily choices — whether in a large organization, in the digital space, or in the frame of a picture.">«رشد واقعی، حاصل تغییرات کوچک و پیوسته در انتخاب‌های روزانه است؛ چه در یک سازمان بزرگ، چه در فضای دیجیتال و چه در قاب تصویر.»</span><small data-en="Faramarz Mohammadinejad">فرامرز محمدی‌نژاد</small></blockquote>
 </div>
 </div></section>
 
 <section id="research"><div class="wrap rv">
-<div class="kicker">حوزه‌های تخصصی</div>
-<h2>پژوهش، رسانه و مشاوره</h2>
+<div class="kicker" data-en="Areas of Expertise">حوزه‌های تخصصی</div>
+<h2 data-en="Research, Media & Consulting">پژوهش، رسانه و مشاوره</h2>
 <div class="grid3">
-<div class="card"><div class="num">۰۱</div><h3>آموزش و بهسازی منابع انسانی</h3><p>طراحی برنامه‌های اثربخش آموزشی و ارتقای یادگیری سازمانی در نهادهای دولتی و عمومی.</p></div>
-<div class="card"><div class="num">۰۲</div><h3>مدیریت استعداد و رهبری</h3><p>شناسایی، پرورش و نگهداشت سرمایه انسانی و توسعه شایستگی‌های مدیران.</p></div>
-<div class="card"><div class="num">۰۳</div><h3>تولید تیزر و ویدیو تبلیغاتی</h3><p>طراحی، تولید و کارگردانی هنری تیزرهای تبلیغاتی، ویدیوهای معرفی و محتوای تصویری خلاقانه.</p></div>
-<div class="card"><div class="num">۰۴</div><h3>مشاوره نظامی سینما و مستند</h3><p>مشاوره تخصصی نظامی و دفاع مقدس در تولیدات سینمایی و مستند مانند «منصور»، «شکارچی» و «خفاش».</p></div>
-<div class="card"><div class="num">۰۵</div><h3>سواد رسانه‌ای و سلامت دیجیتال</h3><p>آموزش استفاده هوشمندانه از فضای مجازی، شناخت الگوریتم‌ها و پیشگیری از خستگی دیجیتال.</p></div>
-<div class="card"><div class="num">۰۶</div><h3>توسعه فردی و سبک زندگی سالم</h3><p>معماری ذهن، تغذیه، بدن و شخصیت برای رسیدن به نسخه‌ای برتر از خویشتن.</p></div>
-<div class="card"><div class="num">۰۷</div><h3>روابط عمومی و مدیریت داخلی</h3><p>بهره‌گیری از ۲۳ سال تجربه اجرایی در مدیریت ارتباطات سازمانی و هماهنگی امور.</p></div>
-<div class="card"><div class="num">۰۸</div><h3>تاریخ شفاهی و دفاع مقدس</h3><p>مستندسازی خاطرات، وصیت‌نامه‌ها و سیره شهدا در قالب کتاب و جهاد تبیین.</p></div>
+<div class="card"><div class="num">۰۱</div><h3 data-en="Training & HR Development">آموزش و بهسازی منابع انسانی</h3><p data-en="Designing effective training programs and enhancing organizational learning in public institutions.">طراحی برنامه‌های اثربخش آموزشی و ارتقای یادگیری سازمانی در نهادهای دولتی و عمومی.</p></div>
+<div class="card"><div class="num">۰۲</div><h3 data-en="Talent Management & Leadership">مدیریت استعداد و رهبری</h3><p data-en="Identifying, developing and retaining human capital and building managerial competencies.">شناسایی، پرورش و نگهداشت سرمایه انسانی و توسعه شایستگی‌های مدیران.</p></div>
+<div class="card"><div class="num">۰۳</div><h3 data-en="Teaser & Promotional Video Production">تولید تیزر و ویدیو تبلیغاتی</h3><p data-en="Design, production and artistic direction of promotional teasers, intro videos and creative visual content.">طراحی، تولید و کارگردانی هنری تیزرهای تبلیغاتی، ویدیوهای معرفی و محتوای تصویری خلاقانه.</p></div>
+<div class="card"><div class="num">۰۴</div><h3 data-en="Military Consulting for Cinema & Documentaries">مشاوره نظامی سینما و مستند</h3><p data-en="Specialized military and Sacred Defense consulting for films and documentaries such as Manousour, Shikarchi and Khofash.">مشاوره تخصصی نظامی و دفاع مقدس در تولیدات سینمایی و مستند مانند «منصور»، «شکارچی» و «خفاش».</p></div>
+<div class="card"><div class="num">۰۵</div><h3 data-en="Media Literacy & Digital Wellbeing">سواد رسانه‌ای و سلامت دیجیتال</h3><p data-en="Teaching smart use of cyberspace, understanding algorithms and preventing digital fatigue.">آموزش استفاده هوشمندانه از فضای مجازی، شناخت الگوریتم‌ها و پیشگیری از خستگی دیجیتال.</p></div>
+<div class="card"><div class="num">۰۶</div><h3 data-en="Personal Development & Healthy Lifestyle">توسعه فردی و سبک زندگی سالم</h3><p data-en="Architecture of mind, nutrition, body and personality to reach a better version of yourself.">معماری ذهن، تغذیه، بدن و شخصیت برای رسیدن به نسخه‌ای برتر از خویشتن.</p></div>
+<div class="card"><div class="num">۰۷</div><h3 data-en="Public Relations & Internal Management">روابط عمومی و مدیریت داخلی</h3><p data-en="Drawing on 23 years of executive experience in organizational communication and coordination.">بهره‌گیری از ۲۳ سال تجربه اجرایی در مدیریت ارتباطات سازمانی و هماهنگی امور.</p></div>
+<div class="card"><div class="num">۰۸</div><h3 data-en="Oral History & Sacred Defense">تاریخ شفاهی و دفاع مقدس</h3><p data-en="Documenting memories, wills and lives of martyrs through books and Jihad-e Tabyin.">مستندسازی خاطرات، وصیت‌نامه‌ها و سیره شهدا در قالب کتاب و جهاد تبیین.</p></div>
 </div>
 </div></section>
 
 <section id="books"><div class="wrap rv">
-<div class="kicker">تألیف و گردآوری</div>
-<h2>کتاب‌ها</h2>
+<div class="kicker" data-en="Authoring & Compilation">تألیف و گردآوری</div>
+<h2 data-en="Books">کتاب‌ها</h2>
 <div class="books">
 
 <div class="book">
 <div class="cov"><img src="cover-digital.jpg" alt="جلد کتاب زندگی دیجیتال سالم"></div>
-<h3>زندگی دیجیتال سالم</h3>
-<p><b>نقش:</b> تألیف | <b>چاپ اول:</b> زمستان ۱۴۰۴</p>
-<p style="font-weight:600;color:var(--acc)">زندگی دیجیتال سالم یعنی تو کنترل دنیای مجازی باشی، نه اون کنترل تو!</p>
-<p>امروز گوشی و شبکه‌های اجتماعی بخشی از زندگی ما شده‌اند؛ اما آیا بلدیم چطور درست از آن‌ها استفاده کنیم؟ این کتاب با تمرین‌ها و چک‌لیست‌های کاربردی به تو کمک می‌کند زمان استفاده از گوشی را مدیریت کنی، محتوای سالم را از ناسالم تشخیص دهی، ذهنت را از استرس و خستگی دیجیتال نجات دهی و از فضای مجازی برای رشد و آرامش استفاده کنی، نه برای فرار. فرقی ندارد کاربر عادی باشی یا فعال رسانه‌ای؛ این کتاب یک نقشه‌ی عمل برای آگاهی، آرامش و کنترل در عصر دیجیتال است.</p>
-<a class="dl" href="zendegi-digital.pdf" download data-goatcounter-click="dl-zendegi-digital" data-goatcounter-title="دانلود کتاب زندگی دیجیتال سالم" data-goatcounter-no-session="1">دانلود PDF کتاب</a>
+<h3 data-en="Healthy Digital Life">زندگی دیجیتال سالم</h3>
+<p><span data-en="Role:">نقش:</span> <span data-en="Author">تألیف</span> | <b data-en="First edition:">چاپ اول:</b> <span data-en="Winter 2025">زمستان ۱۴۰۴</span></p>
+<p style="font-weight:600;color:var(--acc)" data-en="A healthy digital life means YOU control cyberspace, not the other way around!">زندگی دیجیتال سالم یعنی تو کنترل دنیای مجازی باشی، نه اون کنترل تو!</p>
+<p data-en="Today, phones and social media are part of our lives; but do we know how to use them properly? With practical exercises and checklists, this book helps you manage your screen time, distinguish healthy from unhealthy content, free your mind from digital stress and fatigue, and use cyberspace for growth and peace rather than escape. Whether you are an ordinary user or a media activist, this book is an action map for awareness, calm and control in the digital age.">امروز گوشی و شبکه‌های اجتماعی بخشی از زندگی ما شده‌اند؛ اما آیا بلدیم چطور درست از آن‌ها استفاده کنیم؟ این کتاب با تمرین‌ها و چک‌لیست‌های کاربردی به تو کمک می‌کند زمان استفاده از گوشی را مدیریت کنی، محتوای سالم را از ناسالم تشخیص دهی، ذهنت را از استرس و خستگی دیجیتال نجات دهی و از فضای مجازی برای رشد و آرامش استفاده کنی، نه برای فرار. فرقی ندارد کاربر عادی باشی یا فعال رسانه‌ای؛ این کتاب یک نقشه‌ی عمل برای آگاهی، آرامش و کنترل در عصر دیجیتال است.</p>
+<a class="dl" href="zendegi-digital.pdf" download data-goatcounter-click="dl-zendegi-digital" data-goatcounter-title="دانلود کتاب زندگی دیجیتال سالم" data-goatcounter-no-session="1" data-en="Download PDF">دانلود PDF کتاب</a>
 <div class="review-btns">
-<a href="mailto:faramarz6566@gmail.com?subject=نظر%20درباره%20کتاب%20زندگی%20دیجیتال%20سالم">✉ ارسال نظر با ایمیل</a>
-<a href="https://wa.me/989166230315?text=سلام%2C%20نظرم%20درباره%20کتاب%20زندگی%20دیجیتال%20سالم%3A%20" target="_blank" rel="noopener">ارسال نظر با واتس‌اپ</a>
-<a href="https://eitaa.com/faramarz6566" target="_blank" rel="noopener">ارسال نظر با ایتا</a>
+<a href="mailto:faramarz6566@gmail.com?subject=نظر%20درباره%20کتاب%20زندگی%20دیجیتال%20سالم" data-en="✉ Send review via Email">✉ ارسال نظر با ایمیل</a>
+<a href="https://wa.me/989166230315?text=سلام%2C%20نظرم%20درباره%20کتاب%20زندگی%20دیجیتال%20سالم%3A%20" target="_blank" rel="noopener" data-en="Send review via WhatsApp">ارسال نظر با واتس‌اپ</a>
+<a href="https://eitaa.com/faramarz6566" target="_blank" rel="noopener" data-en="Send review via Eitaa">ارسال نظر با ایتا</a>
 </div>
-<div class="reviews"><b>نظر خوانندگان:</b><br>«کتاب بسیار کاربردی و روان بود؛ تمرین‌هایش را انجام دادم و واقعاً اثر داشت.» — یکی از خوانندگان</div>
+<div class="reviews"><b data-en="Reader reviews:">نظر خوانندگان:</b><br><span data-en="“A very practical and fluent book; I did its exercises and it really worked.” — A reader">«کتاب بسیار کاربردی و روان بود؛ تمرین‌هایش را انجام دادم و واقعاً اثر داشت.» — یکی از خوانندگان</span></div>
 </div>
 
 <div class="book">
 <div class="cov"><img src="cover-memar.png" alt="جلد کتاب معمار زندگی سالم: خود باش"></div>
-<h3>معمار زندگی سالم: خود باش</h3>
-<p><b>نقش:</b> تألیف | <b>ناشر:</b> سرودانا | <b>چاپ اول:</b> زمستان ۱۴۰۵</p>
-<p style="font-weight:600;color:var(--acc)">راز آدم‌های موفق چیست؟</p>
-<p>آن‌ها نه در خیال‌پردازی‌های پشت میز، بلکه در «تجربه»، «انضباط» و انتخاب‌های روزانه‌شان به این جایگاه رسیده‌اند؛ از سپیده‌دم و آرامش ذهن تا تغذیه، حرکت و هیبت بی‌کلام در جمع. این کتاب، حاصل سال‌ها زندگی در لباس نظامی و مطالعه ده‌ها اثر توسعه فردی است که در قالب «چهل راز» گرد آمده تا تو را از بقا به زندگی و از بدن تا سکون مقتدر برساند.</p>
-<p style="font-weight:600;color:var(--acc)">تو تنها یک بار فرصت زندگی داری؛ وقت برداشتن کلنگ است. آماده‌ای تو هم معمار خودت باشی؟</p>
-<a class="dl" href="memar-zendegi-salem.pdf" download data-goatcounter-click="dl-memar-zendegi" data-goatcounter-title="دانلود کتاب معمار زندگی سالم: خود باش" data-goatcounter-no-session="1">دانلود PDF کتاب</a>
+<h3 data-en="Architect of a Healthy Life: Be Yourself">معمار زندگی سالم: خود باش</h3>
+<p><span data-en="Role:">نقش:</span> <span data-en="Author">تألیف</span> | <b data-en="Publisher:">ناشر:</b> <span data-en="Soroudana">سرودانا</span> | <b data-en="First edition:">چاپ اول:</b> <span data-en="Winter 2026">زمستان ۱۴۰۵</span></p>
+<p style="font-weight:600;color:var(--acc)" data-en="What is the secret of successful people?">راز آدم‌های موفق چیست؟</p>
+<p data-en="Not in daydreams behind a desk, but in experience, discipline and daily choices they have reached this position; from dawn and peace of mind to nutrition, movement and silent charisma in a crowd. This book is the result of years in military uniform and studying dozens of personal development works, gathered in 'Forty Secrets' to take you from survival to life, and from the body to composed authority.">آن‌ها نه در خیال‌پردازی‌های پشت میز، بلکه در «تجربه»، «انضباط» و انتخاب‌های روزانه‌شان به این جایگاه رسیده‌اند؛ از سپیده‌دم و آرامش ذهن تا تغذیه، حرکت و هیبت بی‌کلام در جمع. این کتاب، حاصل سال‌ها زندگی در لباس نظامی و مطالعه ده‌ها اثر توسعه فردی است که در قالب «چهل راز» گرد آمده تا تو را از بقا به زندگی و از بدن تا سکون مقتدر برساند.</p>
+<p style="font-weight:600;color:var(--acc)" data-en="You only get one life; it is time to pick up the shovel. Are you ready to be your own architect?">تو تنها یک بار فرصت زندگی داری؛ وقت برداشتن کلنگ است. آماده‌ای تو هم معمار خودت باشی؟</p>
+<a class="dl" href="memar-zendegi-salem.pdf" download data-goatcounter-click="dl-memar-zendegi" data-goatcounter-title="دانلود کتاب معمار زندگی سالم: خود باش" data-goatcounter-no-session="1" data-en="Download PDF">دانلود PDF کتاب</a>
 <div class="review-btns">
-<a href="mailto:faramarz6566@gmail.com?subject=نظر%20درباره%20کتاب%20معمار%20زندگی%20سالم">✉ ارسال نظر با ایمیل</a>
-<a href="https://wa.me/989166230315?text=سلام%2C%20نظرم%20درباره%20کتاب%20معمار%20زندگی%20سالم%3A%20" target="_blank" rel="noopener">ارسال نظر با واتس‌اپ</a>
-<a href="https://eitaa.com/faramarz6566" target="_blank" rel="noopener">ارسال نظر با ایتا</a>
+<a href="mailto:faramarz6566@gmail.com?subject=نظر%20درباره%20کتاب%20معمار%20زندگی%20سالم" data-en="✉ Send review via Email">✉ ارسال نظر با ایمیل</a>
+<a href="https://wa.me/989166230315?text=سلام%2C%20نظرم%20درباره%20کتاب%20معمار%20زندگی%20سالم%3A%20" target="_blank" rel="noopener" data-en="Send review via WhatsApp">ارسال نظر با واتس‌اپ</a>
+<a href="https://eitaa.com/faramarz6566" target="_blank" rel="noopener" data-en="Send review via Eitaa">ارسال نظر با ایتا</a>
 </div>
-<div class="reviews"><b>نظر خوانندگان:</b><br>«چهار محور کتاب خیلی منظم و کاربردی بود؛ به‌خصوص بخش معماری ذهن و تغذیه.» — یکی از خوانندگان</div>
+<div class="reviews"><b data-en="Reader reviews:">نظر خوانندگان:</b><br><span data-en="“The four axes of the book were very organized and practical, especially the mind and nutrition sections.” — A reader">«چهار محور کتاب خیلی منظم و کاربردی بود؛ به‌خصوص بخش معماری ذهن و تغذیه.» — یکی از خوانندگان</span></div>
 </div>
 
 <div class="book">
 <div class="cov"><img src="cover-parvaz.jpeg" alt="جلد کتاب پرواز در آتش: شهدای پایگاه شکاری وحدتی"></div>
-<h3>پرواز در آتش: شهدای پایگاه شکاری وحدتی</h3>
-<p><b>نقش:</b> گردآوری (با رحمت‌الله رجبی) | <b>ناشر:</b> پارس اندیش | <b>چاپ اول:</b> ۱۴۰۳</p>
-<p>کتاب «پرواز در آتش» روایت مستند رشادت‌های شهدای پایگاه شکاری وحدتی است. جلد اول این مجموعه به کارکنان وظیفه اختصاص دارد و شامل زندگی‌نامه، وصیت‌نامه و تصاویر شهدای این پایگاه است. این اثر تلاشی برای زنده نگه داشتن یاد و خاطره دلاورمردانی است که در دفاع از آسمان ایران اسلامی جان خود را فدا کردند.</p>
-<a class="dl" href="parvaz-dar-atash.pdf" download data-goatcounter-click="dl-parvaz-dar-atash" data-goatcounter-title="دانلود کتاب پرواز در آتش: شهدای پایگاه شکاری وحدتی" data-goatcounter-no-session="1">دانلود PDF کتاب</a>
+<h3 data-en="Flight in Fire: Martyrs of Vahdati Air Base">پرواز در آتش: شهدای پایگاه شکاری وحدتی</h3>
+<p><span data-en="Role:">نقش:</span> <span data-en="Compiled with Rahmatollah Rajabi">گردآوری (با رحمت‌الله رجبی)</span> | <b data-en="Publisher:">ناشر:</b> <span data-en="Pars Andish">پارس اندیش</span> | <b data-en="First edition:">چاپ اول:</b> <span data-en="2024">۱۴۰۳</span></p>
+<p data-en="'Flight in Fire' is a documentary account of the bravery of the martyrs of Vahdati Air Base. The first volume focuses on conscript soldiers and includes biographies, wills and photographs of the base's martyrs. This work seeks to keep alive the memory of brave men who sacrificed their lives to defend the skies of Iran.">کتاب «پرواز در آتش» روایت مستند رشادت‌های شهدای پایگاه شکاری وحدتی است. جلد اول این مجموعه به کارکنان وظیفه اختصاص دارد و شامل زندگی‌نامه، وصیت‌نامه و تصاویر شهدای این پایگاه است. این اثر تلاشی برای زنده نگه داشتن یاد و خاطره دلاورمردانی است که در دفاع از آسمان ایران اسلامی جان خود را فدا کردند.</p>
+<a class="dl" href="parvaz-dar-atash.pdf" download data-goatcounter-click="dl-parvaz-dar-atash" data-goatcounter-title="دانلود کتاب پرواز در آتش: شهدای پایگاه شکاری وحدتی" data-goatcounter-no-session="1" data-en="Download PDF">دانلود PDF کتاب</a>
 <div class="review-btns">
-<a href="mailto:faramarz6566@gmail.com?subject=نظر%20درباره%20کتاب%20پرواز%20در%20آتش">✉ ارسال نظر با ایمیل</a>
-<a href="https://wa.me/989166230315?text=سلام%2C%20نظرم%20درباره%20کتاب%20پرواز%20در%20آتش%3A%20" target="_blank" rel="noopener">ارسال نظر با واتس‌اپ</a>
-<a href="https://eitaa.com/faramarz6566" target="_blank" rel="noopener">ارسال نظر با ایتا</a>
+<a href="mailto:faramarz6566@gmail.com?subject=نظر%20درباره%20کتاب%20پرواز%20در%20آتش" data-en="✉ Send review via Email">✉ ارسال نظر با ایمیل</a>
+<a href="https://wa.me/989166230315?text=سلام%2C%20نظرم%20درباره%20کتاب%20پرواز%20در%20آتش%3A%20" target="_blank" rel="noopener" data-en="Send review via WhatsApp">ارسال نظر با واتس‌اپ</a>
+<a href="https://eitaa.com/faramarz6566" target="_blank" rel="noopener" data-en="Send review via Eitaa">ارسال نظر با ایتا</a>
 </div>
-<div class="reviews"><b>نظر خوانندگان:</b><br>«روایت مستند و اثرگذار از شهدای پایگاه وحدتی؛ خواندنش برای نسل امروز ضروری است.» — یکی از خوانندگان</div>
+<div class="reviews"><b data-en="Reader reviews:">نظر خوانندگان:</b><br><span data-en="“A documentary and impactful account of the Vahdati base martyrs; essential reading for today's generation.” — A reader">«روایت مستند و اثرگذار از شهدای پایگاه وحدتی؛ خواندنش برای نسل امروز ضروری است.» — یکی از خوانندگان</span></div>
 </div>
 
 </div>
-</div></section>
-
+  
 <section id="pubs"><div class="wrap rv">
-<div class="kicker">فعالیت‌های علمی، تصویری و فرهنگی</div>
-<h2>آثار و افتخارات</h2>
+<div class="kicker" data-en="Scientific, Visual & Cultural Activities">فعالیت‌های علمی، تصویری و فرهنگی</div>
+<h2 data-en="Works & Achievements">آثار و افتخارات</h2>
 <div class="tabs">
-<button class="tab on" data-f="all">همه</button>
-<button class="tab" data-f="cinema">سینما و مستند</button>
-<button class="tab" data-f="media">تیزر و ویدیو</button>
-<button class="tab" data-f="book">کتاب‌ها</button>
-<button class="tab" data-f="event">رویدادها و افتخارات</button>
+<button class="tab on" data-f="all" data-en="All">همه</button>
+<button class="tab" data-f="cinema" data-en="Cinema & Documentary">سینما و مستند</button>
+<button class="tab" data-f="media" data-en="Teaser & Video">تیزر و ویدیو</button>
+<button class="tab" data-f="book" data-en="Books">کتاب‌ها</button>
+<button class="tab" data-f="event" data-en="Events & Honors">رویدادها و افتخارات</button>
 </div>
-<div class="pub" data-c="cinema"><div class="y">سینما و مستند</div><div><h3>مشاور نظامی فیلم سینمایی «منصور» <i>مشاوره سینمایی</i></h3><p>همکاری تخصصی به عنوان مشاور نظامی در تولید فیلم سینمایی «منصور»</p></div></div>
-<div class="pub" data-c="cinema"><div class="y">مستند</div><div><h3>مشاور نظامی مستندهای «شکارچی» و «خفاش» <i>مشاوره مستند</i></h3><p>همکاری تخصصی به عنوان مشاور نظامی در تولید مستندهای «شکارچی» و «خفاش»</p></div></div>
-<div class="pub" data-c="media"><div class="y">تولید تصویر</div><div><h3>طراح و کارگردان کلیپ‌های تبلیغاتی نیروی هوایی؛ متخصص ساخت تیزر و ویدیوهای تبلیغاتی <i>تیزر و ویدیو</i></h3><p>طراحی صحنه و دکور، ساخت ویدیوهای تبلیغاتی و تیزر، و طراحی و کارگردانی کلیپ‌های تبلیغاتی نیروی هوایی ارتش</p></div></div>
-<div class="pub" data-c="book"><div class="y">۱۴۰۴–۱۴۰۵</div><div><h3>تألیف دو اثر در حوزه سلامت دیجیتال و توسعه فردی <i>کتاب</i></h3><p>«زندگی دیجیتال سالم» و «معمار زندگی سالم: خود باش»</p></div></div>
-<div class="pub" data-c="book"><div class="y">۱۴۰۳</div><div><h3>گردآوری کتاب «پرواز در آتش: شهدای پایگاه شکاری وحدتی» <i>تاریخ شفاهی</i></h3><p>نشر پارس اندیش — مستندسازی زندگی‌نامه، وصیت‌نامه و تصاویر شهدای پایگاه شکاری وحدتی</p></div></div>
-<div class="pub" data-c="event"><div class="y">۱۵ دوره</div><div><h3>طراح، برنامه‌ریز و مدیر ۱۵ دوره نمایشگاه بزرگ هوایی راهیان‌نور (۱۴ دوره دزفول، ۱ دوره مهرآباد) <i>فعالیت فرهنگی</i></h3><p>۱۵ دوره نمایشگاه (۱۴ دوره دزفول + ۱ دوره مهرآباد)؛ از سال ۱۳۹۱ تا ۱۴۰۵ — بازگویی حماسه‌آفرینی‌های دفاع مقدس برای نسل‌های جدید (جهاد تبیین). همچنین مدیر اجرایی نمایشگاه دفاع مقدس مهرآباد در سال ۱۴۰۰.</p></div></div>
-<div class="pub" data-c="event"><div class="y">افتخارات علمی</div><div><h3>پژوهشگر برتر هفتمین همایش نو اندیشی نیروی هوایی ارتش <i>افتخار علمی</i></h3><p>پژوهشگر برتر اداره عقیدتی سیاسی نیروی هوایی ارتش در سال‌های ۱۴۰۴ و ۱۴۰۵</p></div></div>
-<div class="pub" data-c="event"><div class="y">فرهنگی و هنری</div><div><h3>کسب عناوین برتر در جشنواره‌های سرود، تئاتر و فضای مجازی در سطح نیروی هوایی و کل ارتش <i>افتخار فرهنگی و هنری</i></h3><p>حضور در جشنواره‌های فرهنگی و هنری ارتش و کسب عناوین برتر در جشنواره‌های سرود، تئاتر و فضای مجازی</p></div></div>
-<div class="pub" data-c="event"><div class="y">پژوهش و رسانه</div><div><h3>پژوهشگر و نویسنده چندین مقاله در حوزه رسانه <i>مقاله علمی</i></h3><p>نگارش چندین مقاله در حوزه رسانه و چاپ در نشریات مختلف ارتش؛ عکاسی و فیلم‌برداری، خبرنویسی و تعامل با رسانه ملی</p></div></div>
+<div class="pub" data-c="cinema"><div class="y" data-en="Cinema">سینما و مستند</div><div><h3><span data-en="Military consultant for the feature film “Manousour”">مشاور نظامی فیلم سینمایی «منصور»</span> <i data-en="Film Consulting">مشاوره سینمایی</i></h3><p data-en="Specialized collaboration as military consultant in the production of the feature film 'Manousour'.">همکاری تخصصی به عنوان مشاور نظامی در تولید فیلم سینمایی «منصور»</p></div></div>
+<div class="pub" data-c="cinema"><div class="y" data-en="Documentary">مستند</div><div><h3><span data-en="Military consultant for documentaries “Shikarchi” and “Khofash”">مشاور نظامی مستندهای «شکارچی» و «خفاش»</span> <i data-en="Documentary Consulting">مشاوره مستند</i></h3><p data-en="Specialized collaboration as military consultant in the production of documentaries 'Shikarchi' and 'Khofash'.">همکاری تخصصی به عنوان مشاور نظامی در تولید مستندهای «شکارچی» و «خفاش»</p></div></div>
+<div class="pub" data-c="media"><div class="y" data-en="Visual Production">تولید تصویر</div><div><h3><span data-en="Designer & director of Air Force promotional clips; specialist in producing promotional teasers and videos">طراح و کارگردان کلیپ‌های تبلیغاتی نیروی هوایی؛ متخصص ساخت تیزر و ویدیوهای تبلیغاتی</span> <i data-en="Teaser & Video">تیزر و ویدیو</i></h3><p data-en="Stage and set design, producing promotional videos and teasers, and designing and directing Air Force promotional clips.">طراحی صحنه و دکور، ساخت ویدیوهای تبلیغاتی و تیزر، و طراحی و کارگردانی کلیپ‌های تبلیغاتی نیروی هوایی ارتش</p></div></div>
+<div class="pub" data-c="book"><div class="y" data-en="2025–2026">۱۴۰۴–۱۴۰۵</div><div><h3><span data-en="Authoring two works on digital wellbeing and personal development">تألیف دو اثر در حوزه سلامت دیجیتال و توسعه فردی</span> <i data-en="Book">کتاب</i></h3><p data-en="“Healthy Digital Life” and “Architect of a Healthy Life: Be Yourself”">«زندگی دیجیتال سالم» و «معمار زندگی سالم: خود باش»</p></div></div>
+<div class="pub" data-c="book"><div class="y" data-en="2024">۱۴۰۳</div><div><h3><span data-en="Compiling the book “Flight in Fire: Martyrs of Vahdati Air Base”">گردآوری کتاب «پرواز در آتش: شهدای پایگاه شکاری وحدتی»</span> <i data-en="Oral History">تاریخ شفاهی</i></h3><p data-en="Pars Andish Publishing — documenting biographies, wills and photographs of the martyrs of Vahdati Air Base.">نشر پارس اندیش — مستندسازی زندگی‌نامه، وصیت‌نامه و تصاویر شهدای پایگاه شکاری وحدتی</p></div></div>
+<div class="pub" data-c="event"><div class="y" data-en="15 Editions">۱۵ دوره</div><div><h3><span data-en="Designer, planner and manager of 15 editions of the Rahian-e Noor Air Show (14 in Dezful, 1 in Mehrabad)">طراح، برنامه‌ریز و مدیر ۱۵ دوره نمایشگاه بزرگ هوایی راهیان‌نور (۱۴ دوره دزفول، ۱ دوره مهرآباد)</span> <i data-en="Cultural Activity">فعالیت فرهنگی</i></h3><p data-en="15 editions (14 in Dezful + 1 in Mehrabad); from 2012 to 2026 — retelling the epic tales of the Sacred Defense for new generations (Jihad-e Tabyin). Also executive manager of the Sacred Defense Exhibition in Mehrabad in 2021.">۱۵ دوره نمایشگاه (۱۴ دوره دزفول + ۱ دوره مهرآباد)؛ از سال ۱۳۹۱ تا ۱۴۰۵ — بازگویی حماسه‌آفرینی‌های دفاع مقدس برای نسل‌های جدید (جهاد تبیین). همچنین مدیر اجرایی نمایشگاه دفاع مقدس مهرآباد در سال ۱۴۰۰.</p></div></div>
+<div class="pub" data-c="event"><div class="y" data-en="Scientific Honors">افتخارات علمی</div><div><h3><span data-en="Top Researcher, 7th Air Force Innovation Conference">پژوهشگر برتر هفتمین همایش نو اندیشی نیروی هوایی ارتش</span> <i data-en="Scientific Honor">افتخار علمی</i></h3><p data-en="Top Researcher of the Ideological-Political Organization of the Air Force in 2025 and 2026.">پژوهشگر برتر اداره عقیدتی سیاسی نیروی هوایی ارتش در سال‌های ۱۴۰۴ و ۱۴۰۵</p></div></div>
+<div class="pub" data-c="event"><div class="y" data-en="Cultural & Artistic">فرهنگی و هنری</div><div><h3><span data-en="Top ranks in Army anthem, theater and cyberspace festivals at Air Force and Army levels">کسب عناوین برتر در جشنواره‌های سرود، تئاتر و فضای مجازی در سطح نیروی هوایی و کل ارتش</span> <i data-en="Cultural & Artistic Honor">افتخار فرهنگی و هنری</i></h3><p data-en="Participation in Army cultural and artistic festivals and winning top ranks in anthem, theater and cyberspace festivals.">حضور در جشنواره‌های فرهنگی و هنری ارتش و کسب عناوین برتر در جشنواره‌های سرود، تئاتر و فضای مجازی</p></div></div>
+<div class="pub" data-c="event"><div class="y" data-en="Research & Media">پژوهش و رسانه</div><div><h3><span data-en="Researcher and author of several media articles">پژوهشگر و نویسنده چندین مقاله در حوزه رسانه</span> <i data-en="Scientific Article">مقاله علمی</i></h3><p data-en="Writing several media articles published in various Army journals; photography and filming, news writing and interaction with national media.">نگارش چندین مقاله در حوزه رسانه و چاپ در نشریات مختلف ارتش؛ عکاسی و فیلم‌برداری، خبرنویسی و تعامل با رسانه ملی</p></div></div>
 </div></section>
 
 <section id="articles"><div class="wrap rv">
-<div class="kicker">پژوهش و نگارش</div>
-<h2>مقاله‌های علمی</h2>
-<p style="color:var(--mute);margin-bottom:18px">مقاله‌های علمی نگارش‌شده در حوزه رسانه و مدیریت رسانه، منتشرشده در نشریات مختلف ارتش جمهوری اسلامی ایران:</p>
+<div class="kicker" data-en="Research & Writing">پژوهش و نگارش</div>
+<h2 data-en="Scientific Articles">مقاله‌های علمی</h2>
+<p style="color:var(--mute);margin-bottom:18px" data-en="Scientific articles written in the field of media and media management, published in various journals of the Army of the Islamic Republic of Iran:">مقاله‌های علمی نگارش‌شده در حوزه رسانه و مدیریت رسانه، منتشرشده در نشریات مختلف ارتش جمهوری اسلامی ایران:</p>
 <div class="articles">
 <div class="art">
-<h3>رسانه: پل ارتباطی بین سربازان و جامعه</h3>
-<p><b>نشریه:</b> ماهنامه فرهنگی، آموزشی و سرگرمی «سرباز» | <b>شماره:</b> ۳۳۱ — خرداد ۱۴۰۴</p>
-<p>بررسی نقش رسانه‌ها در ایجاد ارتباط بین سربازان و جامعه، تجربه ارتش‌های بزرگ دنیا و راهکارهایی برای ایران.</p>
-<a class="dl" href="article1.pdf" download data-goatcounter-click="dl-article1" data-goatcounter-title="دانلود مقاله رسانه: پل ارتباطی بین سربازان و جامعه" data-goatcounter-no-session="1">دانلود PDF مقاله</a>
+<h3 data-en="Media: A Bridge Between Soldiers and Society">رسانه: پل ارتباطی بین سربازان و جامعه</h3>
+<p><b data-en="Journal:">نشریه:</b> <span data-en="Sarbaz Monthly (Cultural, Educational & Entertainment)">ماهنامه فرهنگی، آموزشی و سرگرمی «سرباز»</span> | <b data-en="Issue:">شماره:</b> <span data-en="331 — Khordad 2025">۳۳۱ — خرداد ۱۴۰۴</span></p>
+<p data-en="Examining the role of media in connecting soldiers with society, the experience of major world armies and solutions for Iran.">بررسی نقش رسانه‌ها در ایجاد ارتباط بین سربازان و جامعه، تجربه ارتش‌های بزرگ دنیا و راهکارهایی برای ایران.</p>
+<a class="dl" href="article1.pdf" download data-goatcounter-click="dl-article1" data-goatcounter-title="دانلود مقاله رسانه: پل ارتباطی بین سربازان و جامعه" data-goatcounter-no-session="1" data-en="Download PDF">دانلود PDF مقاله</a>
 </div>
 <div class="art">
-<h3>مدیریت رسانه: چالش‌ها، فرصت‌ها و راهکارها در ایران</h3>
-<p><b>نشریه:</b> ماهنامه راهبردی-سیاسی «بصائر» | <b>شماره:</b> ۴۶۰ — اردیبهشت ۱۴۰۴</p>
-<p>تحلیل چالش‌ها و فرصت‌های مدیریت رسانه در ایران و ارائه راهکارهای عملی.</p>
-<a class="dl" href="article2.pdf" download data-goatcounter-click="dl-article2" data-goatcounter-title="دانلود مقاله مدیریت رسانه: چالش‌ها، فرصت‌ها و راهکارها در ایران" data-goatcounter-no-session="1">دانلود PDF مقاله</a>
+<h3 data-en="Media Management: Challenges, Opportunities and Solutions in Iran">مدیریت رسانه: چالش‌ها، فرصت‌ها و راهکارها در ایران</h3>
+<p><b data-en="Journal:">نشریه:</b> <span data-en="Basaer Strategic-Political Monthly">ماهنامه راهبردی-سیاسی «بصائر»</span> | <b data-en="Issue:">شماره:</b> <span data-en="460 — Ordibehesht 2025">۴۶۰ — اردیبهشت ۱۴۰۴</span></p>
+<p data-en="Analyzing the challenges and opportunities of media management in Iran and offering practical solutions.">تحلیل چالش‌ها و فرصت‌های مدیریت رسانه در ایران و ارائه راهکارهای عملی.</p>
+<a class="dl" href="article2.pdf" download data-goatcounter-click="dl-article2" data-goatcounter-title="دانلود مقاله مدیریت رسانه: چالش‌ها، فرصت‌ها و راهکارها در ایران" data-goatcounter-no-session="1" data-en="Download PDF">دانلود PDF مقاله</a>
 </div>
 <div class="art">
-<h3>زیر پوست شبکه‌های اجتماعی: نگاهی آماری به اعتیاد دیجیتال ایرانیان</h3>
-<p><b>نشریه:</b> ماهنامه «سرباز» | <b>شماره:</b> ۳۳۳ — مرداد ۱۴۰۴</p>
-<p>بررسی آماری اعتیاد دیجیتال و آسیب‌های شبکه‌های اجتماعی در میان ایرانیان.</p>
-<a class="dl" href="article3.pdf" download data-goatcounter-click="dl-article3" data-goatcounter-title="دانلود مقاله زیر پوست شبکه‌های اجتماعی" data-goatcounter-no-session="1">دانلود PDF مقاله</a>
+<h3 data-en="Under the Skin of Social Networks: A Statistical Look at Iranians' Digital Addiction">زیر پوست شبکه‌های اجتماعی: نگاهی آماری به اعتیاد دیجیتال ایرانیان</h3>
+<p><b data-en="Journal:">نشریه:</b> <span data-en="Sarbaz Monthly">ماهنامه «سرباز»</span> | <b data-en="Issue:">شماره:</b> <span data-en="333 — Mordad 2025">۳۳۳ — مرداد ۱۴۰۴</span></p>
+<p data-en="A statistical review of digital addiction and the harms of social networks among Iranians.">بررسی آماری اعتیاد دیجیتال و آسیب‌های شبکه‌های اجتماعی در میان ایرانیان.</p>
+<a class="dl" href="article3.pdf" download data-goatcounter-click="dl-article3" data-goatcounter-title="دانلود مقاله زیر پوست شبکه‌های اجتماعی" data-goatcounter-no-session="1" data-en="Download PDF">دانلود PDF مقاله</a>
 </div>
 </div>
 </div></section>
 
 <section id="cv"><div class="wrap rv">
-<div class="kicker">سوابق علمی، اجرایی، فرهنگی و رسانه‌ای</div>
-<h2>رزومه</h2>
+<div class="kicker" data-en="Scientific, Executive, Cultural & Media Background">سوابق علمی، اجرایی، فرهنگی و رسانه‌ای</div>
+<h2 data-en="Resume">رزومه</h2>
 <div class="two">
 <div class="tl">
-<div><b>۲۳ سال خدمت صادقانه</b><h3>ارتش جمهوری اسلامی ایران</h3><p>تعهد به حفظ تمامیت ارضی ایران عزیز با الگوی «ارتش فدای ملت» و نیل به درجه سرهنگ دومی</p></div>
-<div><b>۱۲ سال مدیریت</b><h3>مدیر فرهنگی و روابط عمومی پایگاه شکاری وحدتی</h3><p>خبرنویسی، تنظیم و ارائه اخبار پایگاه، تعامل با رسانه ملی و مدیریت فعالیت‌های فرهنگی</p></div>
-<div><b>۱۳۹۱ تا ۱۴۰۵</b><h3>طراح، برنامه‌ریز و مدیر ۱۵ دوره نمایشگاه بزرگ هوایی راهیان‌نور</h3><p>۱۵ دوره نمایشگاه (۱۴ دوره دزفول + ۱ دوره مهرآباد)؛ ۱۴ دوره در پایگاه هوایی دزفول و ۱ دوره در پایگاه هوایی مهرآباد. همچنین مدیر اجرایی نمایشگاه دفاع مقدس مهرآباد در سال ۱۴۰۰.</p></div>
-<div><b>راهیان نور و پیشرفت</b><h3>راهنمای اردوها و روایت‌گر دفاع مقدس</h3><p>راهنمای اردوهای راهیان نور و راهیان پیشرفت و روایت‌گر دفاع مقدس؛ روایت حماسه‌آفرینی‌های نیروی هوایی</p></div>
+<div><b data-en="23 Years of Honest Service">۲۳ سال خدمت صادقانه</b><h3 data-en="Army of the Islamic Republic of Iran">ارتش جمهوری اسلامی ایران</h3><p data-en="Committed to preserving Iran's territorial integrity, following the motto 'The Army is Sacrifice for the Nation', and reaching the rank of Second Colonel.">تعهد به حفظ تمامیت ارضی ایران عزیز با الگوی «ارتش فدای ملت» و نیل به درجه سرهنگ دومی</p></div>
+<div><b data-en="12 Years of Management">۱۲ سال مدیریت</b><h3 data-en="Cultural and Public Relations Manager of Vahdati Air Base">مدیر فرهنگی و روابط عمومی پایگاه شکاری وحدتی</h3><p data-en="News writing, preparing and presenting base news, interacting with national media and managing cultural activities.">خبرنویسی، تنظیم و ارائه اخبار پایگاه، تعامل با رسانه ملی و مدیریت فعالیت‌های فرهنگی</p></div>
+<div><b data-en="2012–2026">۱۳۹۱ تا ۱۴۰۵</b><h3 data-en="Designer, Planner and Manager of 15 Editions of the Rahian-e Noor Air Show">طراح، برنامه‌ریز و مدیر ۱۵ دوره نمایشگاه بزرگ هوایی راهیان‌نور</h3><p data-en="15 editions (14 in Dezful + 1 in Mehrabad); 14 in Dezful Air Base and 1 in Mehrabad Air Base. Also executive manager of the Sacred Defense Exhibition in Mehrabad in 2021.">۱۵ دوره نمایشگاه (۱۴ دوره دزفول + ۱ دوره مهرآباد)؛ ۱۴ دوره در پایگاه هوایی دزفول و ۱ دوره در پایگاه هوایی مهرآباد. همچنین مدیر اجرایی نمایشگاه دفاع مقدس مهرآباد در سال ۱۴۰۰.</p></div>
+<div><b data-en="Rahian-e Noor & Progress">راهیان نور و پیشرفت</b><h3 data-en="Tour Guide and Narrator of the Sacred Defense">راهنمای اردوها و روایت‌گر دفاع مقدس</h3><p data-en="Guide of Rahian-e Noor and Rahian-e Pishraft tours and narrator of the Sacred Defense; narrating the Air Force's epic achievements.">راهنمای اردوهای راهیان نور و راهیان پیشرفت و روایت‌گر دفاع مقدس؛ روایت حماسه‌آفرینی‌های نیروی هوایی</p></div>
 </div>
 <div class="tl">
-<div><b>تحصیلات تکمیلی</b><h3>کارشناسی ارشد توسعه منابع انسانی</h3><p>تمرکز بر آموزش، یادگیری سازمانی، مدیریت استعداد و شایستگی</p></div>
-<div><b>تحصیلات دانشگاهی</b><h3>کارشناسی مدیریت دولتی</h3><p>مبانی مدیریت، سازمان‌دهی و اداره امور عمومی</p></div>
-<div><b>افتخارات علمی</b><h3>پژوهشگر برتر هفتمین همایش نو اندیشی نیروی هوایی ارتش</h3><p>پژوهشگر برتر اداره عقیدتی سیاسی نیروی هوایی ارتش در سال‌های ۱۴۰۴ و ۱۴۰۵</p></div>
-<div><b>فرهنگی و هنری</b><h3>کسب عناوین برتر در جشنواره‌های سرود، تئاتر و فضای مجازی در سطح نیروی هوایی و کل ارتش</h3><p>حضور در جشنواره‌های فرهنگی و هنری ارتش و کسب عناوین برتر</p></div>
-<div><b>برگزاری و روایت‌گری</b><h3>برگزارکننده ویژه‌برنامه‌های گرامیداشت جانبازان، ایثارگران و پیشکسوتان نیروی هوایی و یادواره‌های شهدا</h3><p>برگزاری مراسم گرامیداشت جانبازان، ایثارگران و پیشکسوتان نیروی هوایی و یادواره‌های شهدا؛ روایت‌گری حماسه‌آفرینی‌های نیروی هوایی در جنگ تحمیلی و خدمات ارتش در سیل و بلایای طبیعی</p></div>
-<div><b>تألیف و رسانه</b><h3>نویسنده، پژوهشگر و متخصص تیزر و سینما</h3><p>تألیف ۳ جلد کتاب، نگارش چندین مقاله در حوزه رسانه و چاپ در نشریات مختلف ارتش؛ طراحی و کارگردانی کلیپ‌های تبلیغاتی نیروی هوایی، طراحی صحنه و دکور؛ مشاور نظامی فیلم سینمایی «منصور» و مستندهای «شکارچی» و «خفاش»</p></div>
+<div><b data-en="Postgraduate">تحصیلات تکمیلی</b><h3 data-en="M.Sc. in Human Resource Development">کارشناسی ارشد توسعه منابع انسانی</h3><p data-en="Focus on training, organizational learning, talent management and competency.">تمرکز بر آموزش، یادگیری سازمانی، مدیریت استعداد و شایستگی</p></div>
+<div><b data-en="Undergraduate">تحصیلات دانشگاهی</b><h3 data-en="B.A. in Public Administration">کارشناسی مدیریت دولتی</h3><p data-en="Fundamentals of management, organization and public affairs administration.">مبانی مدیریت، سازمان‌دهی و اداره امور عمومی</p></div>
+<div><b data-en="Scientific Honors">افتخارات علمی</b><h3 data-en="Top Researcher, 7th Air Force Innovation Conference">پژوهشگر برتر هفتمین همایش نو اندیشی نیروی هوایی ارتش</h3><p data-en="Top Researcher of the Ideological-Political Organization of the Air Force in 2025 and 2026.">پژوهشگر برتر اداره عقیدتی سیاسی نیروی هوایی ارتش در سال‌های ۱۴۰۴ و ۱۴۰۵</p></div>
+<div><b data-en="Cultural & Artistic">فرهنگی و هنری</b><h3 data-en="Top ranks in Army anthem, theater and cyberspace festivals at Air Force and Army levels">کسب عناوین برتر در جشنواره‌های سرود، تئاتر و فضای مجازی در سطح نیروی هوایی و کل ارتش</h3><p data-en="Participation in Army cultural and artistic festivals and winning top ranks.">حضور در جشنواره‌های فرهنگی و هنری ارتش و کسب عناوین برتر</p></div>
+<div><b data-en="Events & Narration">برگزاری و روایت‌گری</b><h3 data-en="Organizer of special programs honoring veterans, sacrifices and Air Force pioneers, and martyrs' memorial ceremonies">برگزارکننده ویژه‌برنامه‌های گرامیداشت جانبازان، ایثارگران و پیشکسوتان نیروی هوایی و یادواره‌های شهدا</h3><p data-en="Organizing ceremonies honoring veterans and Air Force pioneers and martyrs' memorials; narrating Air Force epic achievements in the imposed war and Army services in floods and natural disasters.">برگزاری مراسم گرامیداشت جانبازان، ایثارگران و پیشکسوتان نیروی هوایی و یادواره‌های شهدا؛ روایت‌گری حماسه‌آفرینی‌های نیروی هوایی در جنگ تحمیلی و خدمات ارتش در سیل و بلایای طبیعی</p></div>
+<div><b data-en="Authoring & Media">تألیف و رسانه</b><h3 data-en="Writer, researcher and specialist in teasers and cinema">نویسنده، پژوهشگر و متخصص تیزر و سینما</h3><p data-en="Authoring 3 books, writing several media articles published in various Army journals; designing and directing Air Force promotional clips, stage and set design; military consultant for the feature film 'Manousour' and documentaries 'Shikarchi' and 'Khofash'.">تألیف ۳ جلد کتاب، نگارش چندین مقاله در حوزه رسانه و چاپ در نشریات مختلف ارتش؛ طراحی و کارگردانی کلیپ‌های تبلیغاتی نیروی هوایی، طراحی صحنه و دکور؛ مشاور نظامی فیلم سینمایی «منصور» و مستندهای «شکارچی» و «خفاش»</p></div>
 </div>
 </div>
 </div></section>
 
 <section id="plaques"><div class="wrap rv">
-<div class="kicker">افتخارات و تقدیرها</div>
-<h2>لوح‌های تقدیر</h2>
+<div class="kicker" data-en="Honors & Appreciation">افتخارات و تقدیرها</div>
+<h2 data-en="Plaques of Appreciation">لوح‌های تقدیر</h2>
 <div class="gallery" id="plaquesGallery"></div>
 </div></section>
 
 <div class="contact" id="contact">
-<h2>همکاری و تماس</h2>
-<p>برای مشاوره سازمانی، مشاوره نظامی پروژه‌های سینمایی، تولید تیزر و ویدیو تبلیغاتی، سخنرانی یا همکاری پژوهشی و فرهنگی با من در ارتباط باشید.</p>
+<h2 data-en="Collaboration & Contact">همکاری و تماس</h2>
+<p data-en="For organizational consulting, military consulting for cinema projects, producing promotional teasers and videos, lectures or research and cultural collaboration, please contact me.">برای مشاوره سازمانی، مشاوره نظامی پروژه‌های سینمایی، تولید تیزر و ویدیو تبلیغاتی، سخنرانی یا همکاری پژوهشی و فرهنگی با من در ارتباط باشید.</p>
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px">
-<a class="btn p" href="mailto:faramarz6566@gmail.com">ارسال ایمیل</a>
-<a class="btn p" href="https://wa.me/989166230315" target="_blank" rel="noopener">واتس‌اپ: ۰۹۱۶۶۲۳۰۳۱۵</a>
-<a class="btn s" href="tel:09166230315">تماس تلفنی: ۰۹۱۶۶۲۳۰۳۱۵</a>
+<a class="btn p" href="mailto:faramarz6566@gmail.com" data-en="Send Email">ارسال ایمیل</a>
+<a class="btn p" href="https://wa.me/989166230315" target="_blank" rel="noopener" data-en="WhatsApp: 0916 623 0315">واتس‌اپ: ۰۹۱۶۶۲۳۰۳۱۵</a>
+<a class="btn s" href="tel:09166230315" data-en="Call: 0916 623 0315">تماس تلفنی: ۰۹۱۶۶۲۳۰۳۱۵</a>
 </div>
-<p style="margin-top:18px;opacity:.85">ایمیل: <span dir="ltr">faramarz6566@gmail.com</span> &nbsp;|&nbsp; شماره تماس و واتس‌اپ: ۰۹۱۶۶۲۳۰۳۱۵</p>
-<p style="margin-top:6px;opacity:.75;font-size:.9rem">نشانی: استان خوزستان، دزفول — پایگاه شکاری وحدتی (برای هماهنگی حضوری قبلاً تماس بگیرید)</p>
+<p style="margin-top:18px;opacity:.85"><span data-en="Email:">ایمیل:</span> <span dir="ltr">faramarz6566@gmail.com</span> &nbsp;|&nbsp; <span data-en="Phone & WhatsApp: 0916 623 0315">شماره تماس و واتس‌اپ: ۰۹۱۶۶۲۳۰۳۱۵</span></p>
+<p style="margin-top:6px;opacity:.75;font-size:.9rem" data-en="Address: Khuzestan Province, Dezful — Vahdati Air Base (please call in advance for in-person coordination).">نشانی: استان خوزستان، دزفول — پایگاه شکاری وحدتی (برای هماهنگی حضوری قبلاً تماس بگیرید)</p>
 </div>
 
-<div class="note">این وب‌سایت شخصی است و تمامی حقوق محتوای علمی، تصویری و فرهنگی آن محفوظ می‌باشد.</div>
-<footer>© فرامرز محمدی‌نژاد</footer>
+<div class="note" data-en="This is a personal website and all rights of its scientific, visual and cultural content are reserved.">این وب‌سایت شخصی است و تمامی حقوق محتوای علمی، تصویری و فرهنگی آن محفوظ می‌باشد.</div>
+<footer data-en="© Faramarz Mohammadinejad">© فرامرز محمدی‌نژاد</footer>
 
 <script>
 document.body.classList.remove('nojs');
@@ -329,7 +347,27 @@ const f=btn.dataset.f;
 document.querySelectorAll('.pub').forEach(p=>p.classList.toggle('h',f!=='all'&&p.dataset.c!==f));
 };
 });
+
+/* ===== Language toggle (FA / EN) ===== */
+const langBtn=document.getElementById('lang');
+let lang=localStorage.getItem('site-lang')||'fa';
+function applyLang(l){
+  const html=document.documentElement;
+  html.lang=(l==='en')?'en':'fa';
+  html.dir=(l==='en')?'ltr':'rtl';
+  document.body.classList.toggle('en',l==='en');
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    if(!el.dataset.fa) el.dataset.fa=el.innerHTML;
+    el.innerHTML=(l==='en')?el.dataset.en:el.dataset.fa;
+  });
+  langBtn.textContent=(l==='en')?'فا':'EN';
+  localStorage.setItem('site-lang',l);
+  lang=l;
+}
+langBtn.onclick=()=>applyLang(lang==='fa'?'en':'fa');
+applyLang(lang);
 </script>
+
 <script>
 (function(){
   const MAX = 50;
@@ -361,3 +399,4 @@ document.querySelectorAll('.pub').forEach(p=>p.classList.toggle('h',f!=='all'&&p
 </script>
 </body>
 </html>
+</div></section>
