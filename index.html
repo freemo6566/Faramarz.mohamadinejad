@@ -117,6 +117,8 @@ footer{text-align:center;color:var(--mute);font-size:.84rem;padding:14px 0 30px}
 .gitem{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:.25s}
 .gitem:hover{transform:translateY(-4px);border-color:var(--acc);box-shadow:0 10px 30px rgba(20,33,61,.1)}
 .gitem img{width:100%;height:270px;object-fit:contain;display:block;background:var(--bg2)}
+  .gitem.featured{grid-column:1/-1;border:2px solid var(--acc);box-shadow:0 8px 24px rgba(20,33,61,.15)}
+.gitem.featured img{height:auto;max-height:520px;width:100%;object-fit:contain;background:var(--bg2)}
 .articles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .art{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .art h3{margin:0;font-size:1.05rem}
@@ -363,26 +365,39 @@ applyLang(lang);
 </script>
 <script>
 (function(){
+ (function(){
   const MAX = 50;
+  const FEATURED = 16; // عکس لوح پژوهشگر برتر همایش نو اندیشی
   const top = document.getElementById('topPlaques');
   const gallery = document.getElementById('plaquesGallery');
+  const order = [FEATURED];
   for (let i = 1; i <= MAX; i++) {
+    if (i !== FEATURED) order.push(i);
+  }
+  order.forEach(i => {
     const src = `gallery${i}.jpg`;
+    const title = (i === FEATURED)
+      ? 'لوح پژوهشگر برتر هفتمین همایش نو اندیشی نیروی هوایی ارتش'
+      : `لوح تقدیر ${i}`;
+
+    // نوار لوح‌های بالای هدر
     const a = document.createElement('a');
     a.href = '#plaques';
-    a.title = `لوح تقدیر ${i}`;
+    a.title = title;
     const img = document.createElement('img');
     img.src = src;
-    img.alt = `لوح تقدیر ${i}`;
+    img.alt = title;
     img.decoding = 'async';
     img.onerror = () => a.remove();
     a.appendChild(img);
     top.appendChild(a);
+
+    // بخش اصلی لوح‌های تقدیر در پایین صفحه
     const fig = document.createElement('figure');
-    fig.className = 'gitem';
+    fig.className = (i === FEATURED) ? 'gitem featured' : 'gitem';
     const img2 = document.createElement('img');
     img2.src = src;
-    img2.alt = `لوح تقدیر ${i}`;
+    img2.alt = title;
     img2.loading = 'lazy';
     img2.onerror = () => fig.remove();
     fig.appendChild(img2);
