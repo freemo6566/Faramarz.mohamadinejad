@@ -366,21 +366,23 @@ applyLang(lang);
 <script>
 (function(){
  (function(){
+  <script>
+(function(){
   const MAX = 50;
-  const FEATURED = 16; // عکس لوح پژوهشگر برتر همایش نو اندیشی
+  const FEATURED = 16;
   const top = document.getElementById('topPlaques');
   const gallery = document.getElementById('plaquesGallery');
+  if(!top || !gallery) return;
+
   const order = [FEATURED];
-  for (let i = 1; i <= MAX; i++) {
-    if (i !== FEATURED) order.push(i);
-  }
+  for (let i = 1; i <= MAX; i++) { if (i !== FEATURED) order.push(i); }
+
   order.forEach(i => {
-    const src = `gallery${i}.jpg`;
+    const src = 'gallery' + i + '.jpg';
     const title = (i === FEATURED)
       ? 'لوح پژوهشگر برتر هفتمین همایش نو اندیشی نیروی هوایی ارتش'
-      : `لوح تقدیر ${i}`;
+      : 'لوح تقدیر ' + i;
 
-    // نوار لوح‌های بالای هدر
     const a = document.createElement('a');
     a.href = '#plaques';
     a.title = title;
@@ -388,21 +390,20 @@ applyLang(lang);
     img.src = src;
     img.alt = title;
     img.decoding = 'async';
-    img.onerror = () => a.remove();
+    img.onerror = function(){ a.remove(); };
     a.appendChild(img);
     top.appendChild(a);
 
-    // بخش اصلی لوح‌های تقدیر در پایین صفحه
     const fig = document.createElement('figure');
     fig.className = (i === FEATURED) ? 'gitem featured' : 'gitem';
     const img2 = document.createElement('img');
     img2.src = src;
     img2.alt = title;
     img2.loading = 'lazy';
-    img2.onerror = () => fig.remove();
+    img2.onerror = function(){ fig.remove(); };
     fig.appendChild(img2);
     gallery.appendChild(fig);
-  }
+  });
 })();
 </script>
 </body>
