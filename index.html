@@ -128,6 +128,11 @@ footer{text-align:center;color:var(--mute);font-size:.84rem;padding:14px 0 30px}
 .art h3{margin:0;font-size:1.05rem}
 .art p{margin:0;color:var(--mute);font-size:.9rem}
 .art .dl{align-self:flex-start}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.vitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.vitem iframe{width:100%;aspect-ratio:16/9;border-radius:10px;background:#000;border:0;display:block}
+.vitem h3{margin:0;font-size:1.02rem}
+.vitem p{margin:0;color:var(--mute);font-size:.86rem}
 </style>
 </head>
 <body class="nojs">
@@ -141,6 +146,7 @@ footer{text-align:center;color:var(--mute);font-size:.84rem;padding:14px 0 30px}
 <a class="l" href="#articles" data-en="Articles">مقاله‌ها</a>
 <a class="l" href="#cv" data-en="Resume">رزومه</a>
 <a class="l" href="#plaques" data-en="Honors">لوح‌های تقدیر</a>
+<a class="l" href="#videos" data-en="Videos">ویدیوها</a>
 <a class="l" href="#contact" data-en="Contact">تماس</a>
 </nav>
 <button id="lang" aria-label="Change language">EN</button>
@@ -312,7 +318,31 @@ footer{text-align:center;color:var(--mute);font-size:.84rem;padding:14px 0 30px}
 </div>
 </div>
 </div></section>
+<section id="videos"><div class="wrap rv">
+<div class="kicker" data-en="Motion & Visual Works">آثار تصویری و ویدیویی</div>
+<h2 data-en="Videos & Promotional Clips">ویدیوها و کلیپ‌های تبلیغاتی</h2>
+<div class="videos">
 
+<div class="vitem">
+<iframe src="https://www.aparat.com/video/video/embed/videohash/XXXXX/vt/frame" allowfullscreen loading="lazy" title="ویدیو ۱"></iframe>
+<h3 data-en="Promotional Teaser 1">تیزر تبلیغاتی ۱</h3>
+<p data-en="A sample of my promotional video production.">نمونه‌ای از تولید تیزر تبلیغاتی.</p>
+</div>
+
+<div class="vitem">
+<iframe src="https://www.aparat.com/video/video/embed/videohash/YYYYY/vt/frame" allowfullscreen loading="lazy" title="ویدیو ۲"></iframe>
+<h3 data-en="Promotional Teaser 2">تیزر تبلیغاتی ۲</h3>
+<p data-en="A sample of my promotional video production.">نمونه‌ای از تولید تیزر تبلیغاتی.</p>
+</div>
+
+<div class="vitem">
+<iframe src="https://www.aparat.com/video/video/embed/videohash/ZZZZZ/vt/frame" allowfullscreen loading="lazy" title="ویدیو ۳"></iframe>
+<h3 data-en="Air Force Promotional Clip">کلیپ تبلیغاتی نیروی هوایی</h3>
+<p data-en="A sample of my Air Force clip production.">نمونه‌ای از تولید کلیپ نیروی هوایی.</p>
+</div>
+
+</div>
+</div></section>
 <section id="cv"><div class="wrap rv">
 <div class="kicker" data-en="Scientific, Executive, Cultural & Media Background">سوابق علمی، اجرایی، فرهنگی و رسانه‌ای</div>
 <h2 data-en="Resume">رزومه</h2>
